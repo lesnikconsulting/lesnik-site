@@ -279,6 +279,9 @@
   header#site-nav .wrap{display:flex; justify-content:space-between; align-items:center;}
   .brand{color:var(--offwhite); transition:color .3s ease; line-height:1.1; display:flex; align-items:center; gap:var(--lockup-gap);}
   header#site-nav.scrolled .brand{color:var(--charcoal);}
+  /* On the light scrolled bar the white ghost F&B disappears, so it switches to a
+     charcoal ghost, and the ghosted C is lifted slightly to hold its weight. */
+  header#site-nav.scrolled{--wordmark-ghost-color:#1A1A1A; --wordmark-ghost-opacity:0.13; --lc-ghost-opacity:0.32;}
   .brand-mark{width:calc(var(--lc-mark-width) * var(--lc-scale)); height:auto; flex-shrink:0; color:inherit;}
   .brand .brand-text{display:flex; align-items:center;}
   .brand-wordmark{width:var(--wordmark-width); height:auto; flex-shrink:0; overflow:visible; color:inherit;}
