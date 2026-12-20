@@ -24,45 +24,168 @@
 <meta name="twitter:description" content="Michelin-trained F&amp;B consultant Oly Lešnik: commercial kitchen design, menus and pre-opening for restaurants, cafés and upscale members' &amp; beach clubs in London and Dubai.">
 <meta name="twitter:image" content="https://lesnik.consulting/og-image.jpg">
 <link rel="canonical" href="https://lesnik.consulting/">
-<!-- Structured data. The brand is spelled with a caron (Lešnik) throughout the
-     page, but nobody types Š into a search box. alternateName gives search
-     engines the plain-ASCII spellings people will actually use, without
-     compromising the branding anywhere a human can see it. -->
+<!-- Structured data for search engines and AI answer engines. The brand is
+     spelled with a caron (Lešnik) on the page, but nobody types Š into a search
+     box, so alternateName carries the plain spellings. Contact details are
+     deliberately left out: they are on the page for anyone genuinely interested. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://lesnik.consulting/#business",
-  "name": "Lešnik F&B Consultancy",
-  "alternateName": [
-    "Lesnik F&B Consultancy",
-    "Lesnik Consultancy",
-    "Lesnik Consulting",
-    "LEŠNIK"
-  ],
-  "url": "https://lesnik.consulting/",
-  "logo": "https://lesnik.consulting/og-image.jpg",
-  "image": "https://lesnik.consulting/og-image.jpg",
-  "description": "Independent kitchen and back-of-house consultancy for new openings — concept and menu development, kitchen design and equipment specification, operations and pre-opening. Restaurants, private members' clubs, luxury cafés, upscale beach clubs and delicatessens.",
-  "founder": {
-    "@type": "Person",
-    "name": "Oliver Lešnik",
-    "alternateName": ["Oliver Lesnik", "Oly Lešnik", "Oly Lesnik"],
-    "jobTitle": "Independent F&B Consultant"
-  },
-  "legalName": "Lesnik Ltd",
-  "areaServed": [
-    { "@type": "Place", "name": "London" },
-    { "@type": "Place", "name": "United Kingdom" },
-    { "@type": "Place", "name": "Dubai" }
-  ],
-  "knowsAbout": [
-    "Commercial kitchen design",
-    "Back-of-house layout and workflow",
-    "Catering equipment specification",
-    "Menu development and food costing",
-    "Restaurant pre-opening",
-    "HACCP and food safety documentation"
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://lesnik.consulting/#business",
+      "name": "Lešnik F&B Consultancy",
+      "alternateName": [
+        "Lesnik F&B Consultancy",
+        "Lesnik Consultancy",
+        "Lesnik Consulting",
+        "LEŠNIK"
+      ],
+      "legalName": "Lesnik Ltd",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Companies House (England & Wales)",
+        "value": "11290243"
+      },
+      "url": "https://lesnik.consulting/",
+      "logo": "https://lesnik.consulting/og-image.jpg",
+      "image": "https://lesnik.consulting/og-image.jpg",
+      "slogan": "From concept to launch day.",
+      "description": "Independent F&B and kitchen design consultancy for new openings in London and Dubai: concept and menu development, commercial kitchen design and equipment specification, operations, compliance and pre-opening. Restaurants, luxury cafés, private members' clubs, upscale beach clubs and delicatessens, engaged directly by ownership groups, investors and founders.",
+      "founder": {
+        "@id": "https://lesnik.consulting/#oly"
+      },
+      "employee": {
+        "@id": "https://lesnik.consulting/#oly"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "London",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "United Kingdom"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Dubai",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          }
+        }
+      ],
+      "knowsAbout": [
+        "Commercial kitchen design",
+        "Back-of-house layout and workflow",
+        "Catering equipment specification and procurement",
+        "Ventilation and extraction strategy",
+        "Restaurant concept development",
+        "Menu engineering and food costing",
+        "Restaurant pre-opening",
+        "Standard operating procedures",
+        "HACCP and food safety documentation",
+        "Kitchen brigade training"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Concept & Menu Development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Kitchen Design & Equipment Strategy"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Operations, Compliance & People"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Tasting, Training & Pre-Opening"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lesnik.consulting/#oly",
+      "name": "Oliver Lešnik",
+      "alternateName": [
+        "Oliver Lesnik",
+        "Oly Lešnik",
+        "Oly Lesnik"
+      ],
+      "jobTitle": "Independent F&B and Kitchen Design Consultant",
+      "description": "Michelin-trained chef and F&B consultant, schooled through the Royal Academy of Culinary Arts, with 25+ years in F&B and the last 15 spent across prestigious London openings, refurbishments and rebrands.",
+      "worksFor": {
+        "@id": "https://lesnik.consulting/#business"
+      },
+      "url": "https://lesnik.consulting/",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Royal Academy of Culinary Arts",
+        "credentialCategory": "Professional culinary training",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Royal Academy of Culinary Arts"
+        }
+      },
+      "knowsAbout": [
+        "Michelin-standard kitchens",
+        "Commercial kitchen design",
+        "Restaurant pre-opening",
+        "Menu development"
+      ],
+      "workLocation": [
+        {
+          "@type": "City",
+          "name": "London"
+        },
+        {
+          "@type": "City",
+          "name": "Dubai"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lesnik.consulting/#website",
+      "url": "https://lesnik.consulting/",
+      "name": "Lešnik F&B Consultancy",
+      "alternateName": "Lesnik Consulting",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://lesnik.consulting/#business"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://lesnik.consulting/#webpage",
+      "url": "https://lesnik.consulting/",
+      "name": "F&B & Kitchen Design Consultant, London & Dubai | Lešnik",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://lesnik.consulting/#website"
+      },
+      "about": {
+        "@id": "https://lesnik.consulting/#business"
+      },
+      "primaryImageOfPage": "https://lesnik.consulting/og-image.jpg"
+    }
   ]
 }
 </script>
