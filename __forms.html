@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Form registration</title>
+</head>
+<body>
+<!--
+  Netlify detects forms by parsing static HTML at deploy time. The main page
+  embeds all of its imagery as base64, which pushes it past the size the
+  parser will read, so the enquiry form is declared here instead — a small
+  file the parser reads reliably.
+
+  This page is never linked from the site and is marked noindex. It exists
+  only so Netlify registers the form schema. The real submission is sent by
+  fetch() from the enquiry form on the main page.
+
+  Every field below must match a field name on the real form. If a field is
+  added, renamed or removed there, mirror the change here or that column
+  will be missing from the submissions table.
+-->
+<form name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="enquiry">
+  <input name="bot-field">
+  <input type="text" name="Name">
+  <input type="email" name="Email">
+  <input type="tel" name="Phone">
+  <input type="text" name="Venue">
+  <input type="text" name="Project Type">
+  <input type="text" name="Project Stage">
+  <input type="text" name="Services">
+  <textarea name="Message"></textarea>
+  <button type="submit">Send</button>
+</form>
+</body>
+</html>
