@@ -212,7 +212,12 @@
     --lc-ghost-opacity: 0.24;
     --lockup-gap: calc(var(--lc-mark-width) * 0.458);
     --wordmark-width: calc(var(--lc-mark-width) * 7.583);
-    --wordmark-opacity: 0.5;
+    --wordmark-opacity: 0.8;
+    /* The LC monogram is drawn 30% larger than the guideline ratios, which stay
+       keyed to --lc-mark-width so the wordmark and gap keep their size. Header
+       padding subtracts the extra height (0.3 x 1.4972 aspect / 2 = 0.2246 x the
+       mark width) so the lockup stays centred in the band above the hero. */
+    --lc-scale: 1.3;
     --wordmark-ghost-color: #ffffff;
     --wordmark-ghost-opacity: 0.15;
     --foot-mark: 26px;
@@ -261,20 +266,20 @@
      must change with it. */
   header#site-nav{
     position:fixed; top:0; left:0; right:0; z-index:100;
-    padding:24px 0;
+    padding:calc(24px - var(--lc-mark-width) * 0.2246) 0;
     transition:background .3s ease, padding .3s ease, border-color .3s ease;
     border-bottom:1px solid transparent;
   }
   header#site-nav.scrolled{
     background:rgba(242,242,240,0.96);
     backdrop-filter:blur(6px);
-    padding:21px 0;
+    padding:calc(21px - var(--lc-mark-width) * 0.2246) 0;
     border-color:var(--line);
   }
   header#site-nav .wrap{display:flex; justify-content:space-between; align-items:center;}
   .brand{color:var(--offwhite); transition:color .3s ease; line-height:1.1; display:flex; align-items:center; gap:var(--lockup-gap);}
   header#site-nav.scrolled .brand{color:var(--charcoal);}
-  .brand-mark{width:var(--lc-mark-width); height:auto; flex-shrink:0; color:inherit;}
+  .brand-mark{width:calc(var(--lc-mark-width) * var(--lc-scale)); height:auto; flex-shrink:0; color:inherit;}
   .brand .brand-text{display:flex; align-items:center;}
   .brand-wordmark{width:var(--wordmark-width); height:auto; flex-shrink:0; overflow:visible; color:inherit;}
   nav#primary-nav ul{list-style:none; display:flex; gap:38px;}
@@ -612,7 +617,7 @@
   footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;}
   /* Footer lockup — guideline ratios: gap = 45.8% of mark width, wordmark = 7.583x mark width */
   footer .foot-brand{display:flex; align-items:center; gap:calc(var(--foot-mark) * 0.458); color:var(--offwhite);}
-  footer .brand-mark{width:var(--foot-mark); height:auto; flex-shrink:0; color:inherit;}
+  footer .brand-mark{width:calc(var(--foot-mark) * var(--lc-scale)); height:auto; flex-shrink:0; color:inherit;}
   footer .brand-wordmark{width:calc(var(--foot-mark) * 7.583); height:auto; flex-shrink:0; overflow:visible; color:inherit;}
   footer .legal{
     /* The footer wrap is a flex row with an 18px gap, and this line wraps onto a
@@ -678,11 +683,11 @@
   }
   @media (max-width:600px){
     section{padding:56px 0; scroll-margin-top:62px;}
-  header#site-nav{padding:13px 0;}
+  header#site-nav{padding:calc(13px - var(--lc-mark-width) * 0.2246) 0;}
   .hero-banner{max-width:none; padding:0;}
   .hero-banner::after{inset:0;}
   #hero .wrap{padding-bottom:72px;}
-  header#site-nav.scrolled{padding:11px 0;}
+  header#site-nav.scrolled{padding:calc(11px - var(--lc-mark-width) * 0.2246) 0;}
     .wrap{padding:0 22px;}
 
     .svc-groups{grid-template-columns:1fr;}
@@ -690,8 +695,8 @@
   }
   @media (max-width:340px){
     :root{--lc-mark-width:17px; --foot-mark:20px;}
-  header#site-nav{padding:15px 0;}
-  header#site-nav.scrolled{padding:13px 0;}
+  header#site-nav{padding:calc(15px - var(--lc-mark-width) * 0.2246) 0;}
+  header#site-nav.scrolled{padding:calc(13px - var(--lc-mark-width) * 0.2246) 0;}
   }
 </style>
 </head>
