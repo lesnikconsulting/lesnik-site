@@ -1327,24 +1327,34 @@
   syncQuoteRuleHeight();
   window.addEventListener('resize', syncQuoteRuleHeight);
 
-  // Netlify AJAX form submit
+  // Enquiry form: sent to Web3Forms, which emails it to lesnik.consultancy@icloud.com.
+  // The access key below is public by design; it only allows sending to that inbox.
   var form = document.getElementById('enquiry-form');
   var msg = document.getElementById('form-msg');
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    // All the tick boxes post under the name "Services". Sent as separate
-    // repeated entries, Netlify stores them as an array and renders them into
-    // the notification email as raw JSON — brackets, quotes and all. Joining
-    // them into one newline-separated value first means the email arrives as a
-    // plain readable list. Order follows the form, so it stays grouped by
-    // category rather than by the order they happened to be ticked.
     var fd = new FormData(form);
-    var services = fd.getAll('Services');
-    if (services.length) {
-      fd.delete('Services');
-      fd.append('Services', services.join('\n'));
+    // Hidden spam trap: people never see this field, bots fill it in.
+    // Pretend it worked and send nothing.
+    if ((fd.get('bot-field') || '').trim() !== '') {
+      form.style.display = 'none';
+      msg.className = 'ok';
+      msg.textContent = "Thank you. Your enquiry has been received. I'll be in touch within three working days.";
+      return;
     }
-    var body = new URLSearchParams(fd).toString();
+    // The tick boxes all post as "Services"; join them into one readable list
+    // in form order so the email shows them grouped by category.
+    var services = fd.getAll('Services');
+    var data = {};
+    fd.forEach(function(v, k){
+      if (k === 'Services' || k === 'bot-field' || k === 'form-name') return;
+      data[k] = v;
+    });
+    if (services.length) { data['Services'] = services.join('\n'); }
+    data.access_key = 'f2d4f1a1-58bf-4ccc-bcf5-77594720198f';
+    data.subject = 'New enquiry from lesnik.consulting: ' + (data['Name'] || '');
+    data.from_name = 'lesnik.consulting';
+    if (data['Email']) { data.replyto = data['Email']; }
     var submitBtn = form.querySelector('button[type="submit"]');
     var originalLabel = submitBtn.textContent;
     submitBtn.disabled = true;
@@ -1352,15 +1362,13 @@
     msg.className = '';
     msg.textContent = '';
 
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
     })
-    .then(function(res){
-      // fetch only rejects on network failure, so without this check a 404 or
-      // 500 would still show "thank you" while the enquiry was silently lost.
-      if(!res.ok){ throw new Error('HTTP ' + res.status); }
+    .then(function(res){ return res.json().then(function(j){ if(!res.ok || !j.success){ throw new Error(j.message || ('HTTP ' + res.status)); } return j; }); })
+    .then(function(){
       form.style.display = 'none';
       msg.className = 'ok';
       msg.textContent = "Thank you. Your enquiry has been received. I'll be in touch within three working days.";
