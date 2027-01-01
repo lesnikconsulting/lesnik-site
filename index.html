@@ -958,7 +958,7 @@
     <div class="info">
       <div class="eyebrow">Enquiry</div>
       <h2 style="margin-top:16px; font-size:clamp(2rem,4vw,2.7rem);">Start the conversation.</h2>
-      <p>Tell me a little about the project and your requirements. Every enquiry is read personally by Oly Lešnik. Expect a reply within three working days.</p>
+      <p>Tell me a little about the project and your requirements. Every enquiry is read personally by Oly Lešnik.</p>
     </div>
     <div>
       <form id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -1339,7 +1339,7 @@
     if ((fd.get('bot-field') || '').trim() !== '') {
       form.style.display = 'none';
       msg.className = 'ok';
-      msg.textContent = "Thank you. Your enquiry has been received. I'll be in touch within three working days.";
+      msg.textContent = "Thank you. Your enquiry has been received. I'll be in touch.";
       return;
     }
     // The tick boxes all post as "Services"; join them into one readable list
@@ -1371,7 +1371,7 @@
     .then(function(){
       form.style.display = 'none';
       msg.className = 'ok';
-      msg.textContent = "Thank you. Your enquiry has been received. I'll be in touch within three working days.";
+      msg.textContent = "Thank you. Your enquiry has been received. I'll be in touch.";
     })
     .catch(function(){
       submitBtn.disabled = false;
