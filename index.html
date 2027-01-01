@@ -726,6 +726,27 @@
   header#site-nav{padding:calc(15px - var(--lc-mark-width) * 0.2246) 0;}
   header#site-nav.scrolled{padding:calc(13px - var(--lc-mark-width) * 0.2246) 0;}
   }
+
+  /* Services dropdown */
+  nav#primary-nav li.has-sub{position:relative;}
+  nav#primary-nav ul.sub{display:none; position:absolute; top:100%; left:-22px; padding:18px 22px 14px; flex-direction:column; gap:14px; background:var(--charcoal); min-width:270px; margin-top:10px; box-shadow:0 12px 30px rgba(0,0,0,.18);}
+  nav#primary-nav li.has-sub:hover ul.sub, nav#primary-nav li.has-sub:focus-within ul.sub{display:flex;}
+  nav#primary-nav ul.sub a, header#site-nav.scrolled nav#primary-nav ul.sub a{color:var(--offwhite); font-size:12px; white-space:nowrap;}
+  @media (max-width:700px){
+    nav#primary-nav ul.sub{display:flex; position:static; background:none; box-shadow:none; padding:14px 0 0; margin:0; gap:14px; min-width:0; align-items:center;}
+    nav#primary-nav ul.sub a{font-size:13px !important; color:rgba(242,242,240,.7) !important;}
+  }
+  /* Hero paths */
+  #hero .paths{display:flex; gap:14px; flex-wrap:wrap;}
+  #hero .paths .btn{min-width:230px; text-align:center;}
+  #hero .talk{margin-top:22px; font-size:12px; letter-spacing:.1em; text-transform:uppercase;}
+  #hero .talk a{color:var(--brass-tint); border-bottom:1px solid var(--brass); padding-bottom:3px;}
+  /* Residences panel */
+  .res-panel{margin-top:80px; padding:56px 48px; background:var(--charcoal); color:var(--offwhite);}
+  .res-panel .eyebrow{color:var(--brass-tint);}
+  .res-panel h3{font-family:var(--serif); font-size:clamp(1.7rem,3.4vw,2.4rem); line-height:1.15; margin:14px 0 18px; max-width:640px; font-weight:400;}
+  .res-panel p{max-width:560px; color:rgba(242,242,240,.82); font-weight:300; margin-bottom:30px;}
+  @media (max-width:700px){ .res-panel{padding:40px 26px; margin-top:56px;} }
 </style>
 </head>
 <body>
@@ -748,9 +769,16 @@
     <nav id="primary-nav">
       <ul>
         <li><a href="#approach">Approach</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li class="has-sub"><a href="#services">Services</a>
+          <ul class="sub">
+            <li><a href="/services/commercial-kitchen-design/">Commercial kitchen design</a></li>
+            <li><a href="#services">Concept &amp; menu development</a></li>
+            <li><a href="#services">Pre-opening &amp; operations</a></li>
+          </ul>
+        </li>
+        <li><a href="/private-residences/">Private Residences</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
     <label for="nav-toggle" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
@@ -764,11 +792,12 @@
   <div class="wrap">
     <p class="display">From concept<br>to launch day.</p>
     <h1 class="eyebrow">Independent F&amp;B <span class="nw">&amp; Kitchen Design Consultancy</span><span class="sep"> · </span><span class="nw">London &amp; Dubai</span></h1>
-    <p class="lead">Kitchen and back-of-house consultancy for new openings, from first concept through to launch day: restaurants, private members' clubs, luxury cafés, upscale beach clubs and delicatessens. Engaged directly by ownership groups, investors and founders, and by private clients for their residences.</p>
-    <div class="cta-row">
-      <a href="#contact" class="btn btn-fill">Start a Conversation</a>
-      <a href="#services" class="btn btn-outline">View Services</a>
+    <p class="lead">Kitchen design and pre-opening consultancy for restaurants, private members' clubs, luxury cafés, upscale beach clubs and delicatessens. And for private residences.</p>
+    <div class="cta-row paths">
+      <a href="#services" class="btn btn-fill">New openings</a>
+      <a href="/private-residences/" class="btn btn-outline">Private residences</a>
     </div>
+    <p class="talk"><a href="#contact">Start a conversation</a></p>
   </div>
 </section>
 
@@ -870,37 +899,11 @@
       </div>
     </div>
 
-    <div class="delivery residences" id="residences">
+    <div class="res-panel" id="residences">
       <div class="eyebrow">Private Residences</div>
-      <div class="d-head">
-        <h3>Residential kitchens, designed and run to a professional standard.</h3>
-        <p>Professional kitchen expertise, applied to private homes. Kitchens designed around the people who cook in them, and a household culinary operation set up to run seamlessly from the first day of occupation, wherever the family is in residence.</p>
-        <p>I work alongside owners, family offices and their project teams from the brief onwards. Past work includes UHNW residences in central London and private estate kitchens in Barbados. Every engagement is handled with complete discretion.</p>
-      </div>
-      <div class="d-cols">
-        <div class="d-col">
-          <h4>Kitchen design</h4>
-          <ul>
-            <li>Kitchen brief &amp; design review with owners and project team</li>
-            <li>Show kitchen &amp; working kitchen planning</li>
-            <li>Equipment specification, storage &amp; service routes</li>
-            <li>Staff kitchen &amp; dining provision</li>
-          </ul>
-        </div>
-        <div class="d-col">
-          <h4>Household set-up</h4>
-          <ul>
-            <li>Supplier selection &amp; account set-up</li>
-            <li>Menu framework for family dining &amp; entertaining</li>
-            <li>Dietary, halal &amp; allergen records</li>
-            <li>Kitchen operating standards &amp; food safety routines</li>
-          </ul>
-        </div>
-      </div>
-      <p class="r-note">Where a private chef is needed, I brief and work alongside trusted headhunters
-      and elite agencies, then personally assess and shortlist candidates, including trial cooks, so you meet
-      only chefs suited to your household.</p>
-      <p class="r-more"><a href="/private-residences/">More on private residences</a></p>
+      <h3>Residential kitchens, designed and run to a professional standard.</h3>
+      <p>Professional kitchen expertise, applied to private homes. For owners and family offices, in complete discretion.</p>
+      <a href="/private-residences/" class="btn btn-outline">Explore private residences</a>
     </div>
 
     <div class="delivery">
