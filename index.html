@@ -329,7 +329,8 @@
   /* All the space below the CTAs lives on .wrap, and the hero section itself
      contributes none — one number to reason about instead of two stacking. */
   #hero{padding-bottom:0;}
-  #hero .wrap{position:relative; z-index:2; padding-bottom:86px; padding-top:56px; color:var(--offwhite);}
+  #hero .wrap{position:relative; z-index:2; padding-bottom:86px; padding-top:36px; color:var(--offwhite);}
+  @media (max-width:700px){ #hero .wrap{padding-top:18px;} }
   #hero .eyebrow{color:var(--brass-tint); font-size:10px; margin-top:18px; margin-bottom:0; white-space:nowrap; display:inline-block;}
   #hero .display{font-size:clamp(2.6rem, 6vw, 5rem); line-height:1.06; max-width:820px;}
   #hero p.lead{font-family:var(--sans); font-size:clamp(15px,1.6vw,18px); max-width:520px; margin:26px 0 40px; color:rgba(242,242,240,0.85); font-weight:300;}
