@@ -736,7 +736,13 @@
   }
   @media (max-width:600px){
     #page-hero{padding:118px 0 60px;}
-    .steps{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr; gap:22px 18px;}
+    .steps li{padding-top:14px;}
+    .steps .n{font-size:16px; margin-bottom:4px;}
+    .steps h3{font-size:1.05rem; margin-bottom:4px;}
+    .steps p{font-size:13px; line-height:1.5;}
+    section.on-dark:has(.steps){padding:52px 0;}
+    section.on-dark:has(.steps) .section-head h2{font-size:1.6rem;}
   }
 </style>
 </head>
