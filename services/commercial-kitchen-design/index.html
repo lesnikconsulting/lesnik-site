@@ -921,6 +921,8 @@
   </div>
 </footer>
 <script>
+  function syncRules(){document.querySelectorAll('.rule').forEach(function(r){var h=r.parentNode.querySelector('h2')||r.parentNode.querySelector('.eyebrow');if(!h)return;var g=document.createRange();g.selectNodeContents(h);var w=g.getBoundingClientRect().width;if(w>0)r.style.width=w+'px';});}
+  syncRules();window.addEventListener('resize',syncRules);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(syncRules);}
   var nav=document.getElementById('site-nav'), navSolidAt=60;
   function measure(){var h=document.getElementById('page-hero');var was=nav.classList.contains('scrolled');nav.classList.remove('scrolled');var bh=nav.getBoundingClientRect().height;if(was)nav.classList.add('scrolled');navSolidAt=h?Math.max(h.getBoundingClientRect().bottom+window.scrollY-bh,0):60;}
   function onScroll(){var y=window.scrollY;if(y>navSolidAt)nav.classList.add('scrolled');else if(y<navSolidAt-12)nav.classList.remove('scrolled');}

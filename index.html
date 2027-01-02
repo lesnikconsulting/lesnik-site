@@ -1207,19 +1207,20 @@
     });
   })();
 
-  // Size the arrow-rule to exactly match the width of "Detail-driven,"
-  // (the heading's first line) at any screen size, instead of a guessed fixed width.
+  // Size each arrow-rule to the full width of its section heading, like an underline.
   function syncRuleWidth(){
-    var h2 = document.querySelector('#approach h2');
-    var rule = document.querySelector('#approach .rule');
-    if(!h2 || !rule || !h2.firstChild) return;
-    var range = document.createRange();
-    range.selectNodeContents(h2.firstChild);
-    var width = range.getBoundingClientRect().width;
-    if(width > 0){ rule.style.width = width + 'px'; }
+    document.querySelectorAll('.rule').forEach(function(rule){
+      var h = rule.parentNode.querySelector('h2') || rule.parentNode.querySelector('.eyebrow');
+      if(!h) return;
+      var range = document.createRange();
+      range.selectNodeContents(h);
+      var width = range.getBoundingClientRect().width;
+      if(width > 0){ rule.style.width = width + 'px'; }
+    });
   }
   syncRuleWidth();
   window.addEventListener('resize', syncRuleWidth);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncRuleWidth); }
 
   // Approach: the right-hand column starts at the top of the grid, level with the
   // section heading. Drop it so it begins on the same line as the body copy.
