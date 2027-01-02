@@ -711,7 +711,9 @@
   :root{--sec-y:96px; --head-gap:40px; --body:16px; --list:15px;}
   @media (max-width:900px){ :root{--sec-y:64px; --head-gap:28px;} }
   /* Sections: equal vertical spacing */
-  #approach, #services, #portfolio, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
+  #approach, #services, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
+  #portfolio.bp-banner{background:var(--offwhite); padding:0 !important; text-align:left;}
+  #portfolio.bp-banner .res-panel h3{font-size:clamp(1.4rem,2.6vw,1.9rem) !important; max-width:680px;}
   #contact{border-top:none;}
   #approach{border-top:1px solid rgba(242,242,240,.10);}
   #hero .wrap{padding-bottom:var(--sec-y) !important;}
@@ -828,7 +830,7 @@
             <li><a href="/private-residences/">Private Residences</a></li>
           </ul>
         </li>
-        <li><a href="/#portfolio">Background</a></li>
+        <li><a href="/background/">Background</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>

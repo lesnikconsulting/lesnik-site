@@ -776,7 +776,9 @@
   :root{--sec-y:96px; --head-gap:40px; --body:16px; --list:15px;}
   @media (max-width:900px){ :root{--sec-y:64px; --head-gap:28px;} }
   /* Sections: equal vertical spacing */
-  #approach, #services, #portfolio, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
+  #approach, #services, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
+  #portfolio.bp-banner{background:var(--offwhite); padding:0 !important; text-align:left;}
+  #portfolio.bp-banner .res-panel h3{font-size:clamp(1.4rem,2.6vw,1.9rem) !important; max-width:680px;}
   #contact{border-top:none;}
   #approach{border-top:1px solid rgba(242,242,240,.10);}
   #hero .wrap{padding-bottom:var(--sec-y) !important;}
@@ -831,7 +833,7 @@
             <li><a href="/private-residences/">Private Residences</a></li>
           </ul>
         </li>
-        <li><a href="#portfolio">Background</a></li>
+        <li><a href="/background/">Background</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -988,28 +990,13 @@
   </div>
 </section>
 
-<section id="portfolio" class="on-dark">
+<section id="portfolio" class="bp-banner">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:20px; margin-left:auto; margin-right:auto;">
+    <div class="res-panel" style="margin-top:0 !important;">
       <div class="eyebrow">Background &amp; Portfolio</div>
-      <div class="rule" style="margin-left:auto;margin-right:auto;"></div>
+      <h3>Over 15 years creating and leading some of London's premium hospitality establishments.</h3>
+      <a href="/background/" class="btn btn-outline">View background &amp; portfolio</a>
     </div>
-    <div class="bg-creds">
-      <div><div class="num">25+</div><div class="lbl">Years' experience</div></div>
-      <div><div class="num">Michelin</div><div class="lbl">Trained</div></div>
-      <div><div class="num">Academician</div><div class="lbl">Royal Academy of Culinary Arts</div></div>
-    </div>
-    <div style="height:40px"></div>
-    <div class="venue-strip">
-      <span>The Pembroke Club</span>
-      <span>Devonshire Club</span>
-      <span>L'Escargot</span>
-      <span>The Cadogan, Belmond</span>
-      <span>Motcombs</span>
-      <span>Boulestin</span>
-      <span>Carême</span>
-    </div>
-    <div class="venue-note">Current live engagements are held in confidence until opening. Full case detail available on request.</div>
   </div>
 </section>
 
