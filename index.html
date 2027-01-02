@@ -758,6 +758,16 @@
   .res-panel h3{font-family:var(--serif); font-size:clamp(1.7rem,3.4vw,2.4rem); line-height:1.15; margin:14px 0 18px; max-width:640px; font-weight:400;}
   .res-panel p{max-width:560px; color:rgba(242,242,240,.82); font-weight:300; margin-bottom:30px;}
   @media (max-width:700px){ .res-panel{padding:40px 26px; margin-top:56px;} }
+
+  /* Credentials line (option A) */
+  #credentials .cred-line{list-style:none; display:flex; justify-content:center; flex-wrap:wrap; gap:0; padding:30px 0; margin:0;}
+  #credentials .cred-line li{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--charcoal); padding:0 22px; border-left:1px solid var(--line); line-height:1.6;}
+  #credentials .cred-line li:first-child{border-left:none;}
+  @media (max-width:900px){
+    #credentials .cred-line{flex-direction:column; align-items:center; padding:34px 0; gap:14px;}
+    #credentials .cred-line li{border-left:none; padding:0; text-align:center; font-size:12px;}
+    #credentials .cred-line li + li::before{content:''; display:block; width:24px; height:1px; background:var(--brass); margin:0 auto 14px;}
+  }
 </style>
 </head>
 <body>
@@ -812,23 +822,13 @@
 </section>
 
 <section id="credentials">
-  <div class="wrap grid">
-    <div class="item">
-      <div class="num">25+</div>
-      <div class="lbl">Years in F&amp;B</div>
-    </div>
-    <div class="item">
-      <div class="num">Michelin</div>
-      <div class="lbl">Trained &amp; 2-Star Kitchens</div>
-    </div>
-    <div class="item">
-      <div class="num">RACA</div>
-      <div class="lbl">Royal Academy of Culinary Arts</div>
-    </div>
-    <div class="item">
-      <div class="num">London · Dubai</div>
-      <div class="lbl">Based &amp; Operating</div>
-    </div>
+  <div class="wrap">
+    <ul class="cred-line">
+      <li>25 years' experience</li>
+      <li>Michelin-trained</li>
+      <li>Academician, Royal Academy of Culinary Arts</li>
+      <li>London &amp; Dubai</li>
+    </ul>
   </div>
 </section>
 
