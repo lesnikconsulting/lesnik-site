@@ -694,6 +694,50 @@
   .res-panel p{max-width:560px; color:rgba(242,242,240,.82); font-weight:300; margin-bottom:30px;}
   @media (max-width:700px){ .res-panel{padding:40px 26px; margin-top:56px;} }
 
+  /* Background & Portfolio */
+  .bg-creds{display:grid; grid-template-columns:repeat(3,1fr); max-width:860px; margin:18px auto 0;}
+  .bg-creds > div{padding:0 18px; border-left:1px solid rgba(242,242,240,.16);}
+  .bg-creds > div:first-child{border-left:none;}
+  .bg-creds .num{font-family:var(--serif); font-size:30px; color:var(--offwhite); margin-bottom:6px;}
+  .bg-creds .lbl{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass-tint);}
+  .bg-rule{width:60px; height:1px; background:var(--brass); margin:40px auto 34px;}
+  @media (max-width:700px){
+    .bg-creds{grid-template-columns:1fr; gap:26px;}
+    .bg-creds > div{border-left:none;}
+    .bg-creds .num{font-size:28px;}
+  }
+
+  /* ===== Design system: one rhythm for spacing and type ===== */
+  :root{--sec-y:96px; --head-gap:40px; --body:16px; --list:15px;}
+  @media (max-width:900px){ :root{--sec-y:64px; --head-gap:28px;} }
+  /* Sections: equal vertical spacing */
+  #approach, #services, #portfolio, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
+  #contact{border-top:none;}
+  #approach{border-top:1px solid rgba(242,242,240,.10);}
+  #hero .wrap{padding-bottom:var(--sec-y) !important;}
+  /* Labels */
+  .eyebrow:not(h1){font-size:11px !important; letter-spacing:0.22em !important;}
+  /* Section headings */
+  section h2, .section-head h2, #approach h2{font-size:clamp(1.9rem,3.6vw,2.6rem) !important; line-height:1.2 !important; margin-top:14px;}
+  .section-head{margin-bottom:var(--head-gap);}
+  .res-panel h3{font-size:clamp(1.9rem,3.6vw,2.6rem) !important; line-height:1.2 !important;}
+  /* Sub-headings */
+  .phase h3, .delivery h3{font-size:clamp(1.35rem,2vw,1.6rem) !important; line-height:1.25 !important;}
+  /* Body copy */
+  #approach p:not(.quote), .section-head p, .delivery .d-head p, .res-panel p, #contact p{font-size:var(--body) !important; line-height:1.7 !important;}
+  .phase li, .delivery .d-col li{font-size:var(--list) !important;}
+  .delivery{margin-top:var(--sec-y) !important;}
+  .res-panel{margin-top:var(--sec-y) !important;}
+  /* Fewer lines and dots: keep the arrow rule as the one decorative motif */
+  .phase li, .delivery .d-col li{padding-left:0 !important;}
+  .phase li::before, .delivery .d-col li::before{display:none !important;}
+  .delivery .d-col{border-top:none !important; padding-top:0 !important;}
+  .venue-strip span::after{display:none !important;}
+  .venue-strip{gap:10px 34px !important;}
+  @media (max-width:700px){ .venue-strip{flex-direction:column; gap:12px !important;} .venue-strip span{padding:0 !important;} }
+  .bg-creds > div{border-left:none !important;}
+  #approach .quote-rule::before, #approach .quote-rule::after{display:none !important;}
+
   #page-hero{background:var(--charcoal); color:var(--offwhite); padding:150px 0 80px;}
   #page-hero .crumbs{font-size:12px; letter-spacing:0.08em; color:rgba(242,242,240,0.6); margin-bottom:26px;}
   #page-hero .crumbs a{border-bottom:1px solid rgba(242,242,240,0.25);}
@@ -704,35 +748,38 @@
   #page-hero .cta-row{display:flex; gap:18px; flex-wrap:wrap;}
   #page-hero .btn-fill{background:var(--offwhite); color:var(--charcoal); border-color:var(--offwhite);}
   #page-hero .btn-outline{color:var(--offwhite);}
-  .section-head h2, .cta-band h2{line-height:1.15;}
+  .section-head h2, .cta-band h2{line-height:1.2;}
+  main section, body > section:not(#page-hero){padding-top:var(--sec-y,84px); padding-bottom:var(--sec-y,84px);}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+  .section-head{margin-bottom:var(--head-gap,40px);}
   .faq summary{line-height:1.35;}
   .prose{max-width:72ch;}
-  .prose p{font-size:17px; font-weight:300; color:rgba(26,26,26,0.8); margin-bottom:20px;}
+  .prose p{font-size:16px; line-height:1.7; font-weight:300; color:rgba(26,26,26,0.8); margin-bottom:20px;}
   section.on-dark .prose p{color:rgba(242,242,240,0.82);}
   .tri{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line);}
-  .tri > div{padding:34px 34px 10px 0; border-right:1px solid var(--line); margin-right:34px;}
+  .tri > div{padding:34px 34px 10px 0; margin-right:34px;}
   .tri > div:last-child{border-right:none; margin-right:0;}
-  .tri h3{font-size:1.55rem; margin-bottom:6px;}
+  .tri h3{font-size:clamp(1.35rem,2vw,1.6rem); line-height:1.25; margin-bottom:6px;}
   .tri .tag{font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--bronze); font-weight:700; margin-bottom:14px; display:block;}
-  .tri p{font-size:15.5px; font-weight:300; color:rgba(26,26,26,0.78); margin-bottom:14px;}
+  .tri p{font-size:16px; font-weight:300; color:rgba(26,26,26,0.78); margin-bottom:14px;}
   .tri ul{list-style:none; margin:0 0 22px;}
-  .tri li{font-size:15px; padding:9px 0; border-bottom:1px solid var(--line);}
+  .tri li{font-size:15px; padding:6px 0;}
   .steps{list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:34px; counter-reset:s;}
-  .steps li{border-top:1px solid var(--line-light); padding-top:22px;}
+  .steps li{padding-top:6px;}
   .steps .n{font-family:var(--serif); font-size:28px; color:var(--brass-tint); display:block; margin-bottom:8px;}
   .steps h3{font-size:1.25rem; margin-bottom:10px;}
   .steps p{font-size:15px; font-weight:300; color:rgba(242,242,240,0.78);}
   .split{display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:start;}
   .faq details{border-bottom:1px solid var(--line); padding:20px 0;}
   .faq details:first-child{border-top:1px solid var(--line);}
-  .faq summary{cursor:pointer; font-family:var(--serif); font-size:1.25rem; list-style:none; display:flex; justify-content:space-between; gap:24px;}
+  .faq summary{cursor:pointer; font-family:var(--serif); font-size:1.2rem; list-style:none; display:flex; justify-content:space-between; gap:24px;}
   .faq summary::-webkit-details-marker{display:none;}
   .faq summary::after{content:'+'; font-family:var(--sans); color:var(--bronze); font-size:22px; line-height:1;}
   .faq details[open] summary::after{content:'\2013';}
   .faq details p{margin-top:14px; font-size:16px; font-weight:300; color:rgba(26,26,26,0.8); max-width:72ch;}
   .cta-band{text-align:left;}
-  .cta-band h2{font-size:clamp(2rem,4vw,2.8rem); max-width:760px; margin:16px 0 18px;}
-  .cta-band p{max-width:620px; color:rgba(242,242,240,0.8); font-weight:300; font-size:17px; margin-bottom:32px;}
+  .cta-band h2{font-size:clamp(1.9rem,3.6vw,2.6rem); line-height:1.2; max-width:760px; margin:16px 0 18px;}
+  .cta-band p{max-width:620px; color:rgba(242,242,240,0.8); font-weight:300; font-size:16px; margin-bottom:32px;}
   .related{display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:8px;}
   .related a{font-size:13px; letter-spacing:0.1em; text-transform:uppercase; border-bottom:1px solid var(--brass); padding-bottom:3px;}
   @media (max-width:900px){
@@ -781,7 +828,7 @@
             <li><a href="/private-residences/">Private Residences</a></li>
           </ul>
         </li>
-        <li><a href="/#portfolio">Portfolio</a></li>
+        <li><a href="/#portfolio">Background</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>

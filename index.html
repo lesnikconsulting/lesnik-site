@@ -771,6 +771,37 @@
     .bg-creds > div{border-left:none;}
     .bg-creds .num{font-size:28px;}
   }
+
+  /* ===== Design system: one rhythm for spacing and type ===== */
+  :root{--sec-y:96px; --head-gap:40px; --body:16px; --list:15px;}
+  @media (max-width:900px){ :root{--sec-y:64px; --head-gap:28px;} }
+  /* Sections: equal vertical spacing */
+  #approach, #services, #portfolio, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
+  #contact{border-top:none;}
+  #approach{border-top:1px solid rgba(242,242,240,.10);}
+  #hero .wrap{padding-bottom:var(--sec-y) !important;}
+  /* Labels */
+  .eyebrow:not(h1){font-size:11px !important; letter-spacing:0.22em !important;}
+  /* Section headings */
+  section h2, .section-head h2, #approach h2{font-size:clamp(1.9rem,3.6vw,2.6rem) !important; line-height:1.2 !important; margin-top:14px;}
+  .section-head{margin-bottom:var(--head-gap);}
+  .res-panel h3{font-size:clamp(1.9rem,3.6vw,2.6rem) !important; line-height:1.2 !important;}
+  /* Sub-headings */
+  .phase h3, .delivery h3{font-size:clamp(1.35rem,2vw,1.6rem) !important; line-height:1.25 !important;}
+  /* Body copy */
+  #approach p:not(.quote), .section-head p, .delivery .d-head p, .res-panel p, #contact p{font-size:var(--body) !important; line-height:1.7 !important;}
+  .phase li, .delivery .d-col li{font-size:var(--list) !important;}
+  .delivery{margin-top:var(--sec-y) !important;}
+  .res-panel{margin-top:var(--sec-y) !important;}
+  /* Fewer lines and dots: keep the arrow rule as the one decorative motif */
+  .phase li, .delivery .d-col li{padding-left:0 !important;}
+  .phase li::before, .delivery .d-col li::before{display:none !important;}
+  .delivery .d-col{border-top:none !important; padding-top:0 !important;}
+  .venue-strip span::after{display:none !important;}
+  .venue-strip{gap:10px 34px !important;}
+  @media (max-width:700px){ .venue-strip{flex-direction:column; gap:12px !important;} .venue-strip span{padding:0 !important;} }
+  .bg-creds > div{border-left:none !important;}
+  #approach .quote-rule::before, #approach .quote-rule::after{display:none !important;}
 </style>
 </head>
 <body>
@@ -956,6 +987,30 @@
   </div>
 </section>
 
+<section id="portfolio" class="on-dark">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:20px; margin-left:auto; margin-right:auto;">
+      <div class="eyebrow">Background &amp; Portfolio</div>
+    </div>
+    <div class="bg-creds">
+      <div><div class="num">25+</div><div class="lbl">Years' experience</div></div>
+      <div><div class="num">Michelin</div><div class="lbl">Trained</div></div>
+      <div><div class="num">Academician</div><div class="lbl">Royal Academy of Culinary Arts</div></div>
+    </div>
+    <div class="bg-rule"></div>
+    <div class="venue-strip">
+      <span>The Pembroke Club</span>
+      <span>Devonshire Club</span>
+      <span>L'Escargot</span>
+      <span>The Cadogan, Belmond</span>
+      <span>Motcombs</span>
+      <span>Boulestin</span>
+      <span>Carême</span>
+    </div>
+    <div class="venue-note">Current live engagements are held in confidence until opening. Full case detail available on request.</div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap cols">
     <div class="info">
@@ -1084,29 +1139,6 @@
 
 <!-- on-dark: this section paints its own charcoal ground, but the class is what
      switches the eyebrow, buttons and lead copy to their dark-ground colours. -->
-<section id="portfolio" class="on-dark">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:20px; margin-left:auto; margin-right:auto;">
-      <div class="eyebrow">Background &amp; Portfolio</div>
-    </div>
-    <div class="bg-creds">
-      <div><div class="num">25+</div><div class="lbl">Years' experience</div></div>
-      <div><div class="num">Michelin</div><div class="lbl">Trained</div></div>
-      <div><div class="num">Academician</div><div class="lbl">Royal Academy of Culinary Arts</div></div>
-    </div>
-    <div class="bg-rule"></div>
-    <div class="venue-strip">
-      <span>The Pembroke Club</span>
-      <span>Devonshire Club</span>
-      <span>L'Escargot</span>
-      <span>The Cadogan, Belmond</span>
-      <span>Motcombs</span>
-      <span>Boulestin</span>
-      <span>Carême</span>
-    </div>
-    <div class="venue-note">Current live engagements are held in confidence until opening. Full case detail available on request.</div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
