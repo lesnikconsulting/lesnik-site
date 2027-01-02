@@ -765,9 +765,14 @@
   </div>
 </header>
 <main>
-<section id="page-hero" class="no-btn">
+<section id="page-hero" class="no-btn centred">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; Background</div>
+    <div class="bg-creds hero-creds">
+      <div><div class="num">25+</div><div class="lbl">Years' experience</div></div>
+      <div><div class="num">Michelin</div><div class="lbl">Trained</div></div>
+      <div><div class="num">Academician</div><div class="lbl">Royal Academy of Culinary Arts</div></div>
+    </div>
     
     <h1>Oliver Lešnik</h1>
     <p class="lead">Over 15 years creating and leading some of London's premium hospitality establishments.</p>
@@ -809,6 +814,11 @@
   </div>
 </section>
 <style>
+  #page-hero.centred .wrap{text-align:center;}
+  #page-hero.centred h1, #page-hero.centred p.lead{margin-left:auto; margin-right:auto;}
+  #page-hero.centred .crumbs{text-align:left;}
+  .hero-creds{margin:10px auto 44px !important; padding-bottom:40px; border-bottom:1px solid rgba(242,242,240,.12);}
+  @media (max-width:700px){ .hero-creds{gap:18px !important; margin-bottom:32px !important; padding-bottom:30px;} .hero-creds .num{font-size:26px !important;} }
   .pf-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 32px;}
   .pf-list li{font-family:var(--serif); font-size:1.25rem; color:var(--charcoal);}
   @media (max-width:600px){ .pf-list{grid-template-columns:1fr;} }
