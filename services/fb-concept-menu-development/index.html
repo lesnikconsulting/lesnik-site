@@ -700,8 +700,8 @@
   }
 
   /* ===== Design system: one rhythm for spacing and type ===== */
-  :root{--sec-y:96px; --head-gap:40px; --body:16px; --list:15px;}
-  @media (max-width:900px){ :root{--sec-y:64px; --head-gap:28px;} }
+  :root{--sec-y:84px; --head-gap:36px; --body:16px; --list:15px;}
+  @media (max-width:900px){ :root{--sec-y:52px; --head-gap:24px;} }
   /* Sections: equal vertical spacing */
   #approach, #services, #contact{padding-top:var(--sec-y) !important; padding-bottom:var(--sec-y) !important;}
   #portfolio.bp-banner{background:var(--offwhite); padding:0 !important; text-align:left;}
@@ -746,6 +746,8 @@
   main section, body > section:not(#page-hero){padding-top:var(--sec-y,84px); padding-bottom:var(--sec-y,84px);}
   .section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
   .section-head{margin-bottom:var(--head-gap,40px);}
+  #page-hero.no-btn{padding-bottom:56px;}
+  @media (max-width:600px){ #page-hero.no-btn{padding-bottom:40px;} .rule{margin-bottom:18px;} }
   .faq summary{line-height:1.35;}
   .prose{max-width:72ch;}
   .prose p{font-size:16px; line-height:1.7; font-weight:300; color:rgba(26,26,26,0.8); margin-bottom:20px;}
