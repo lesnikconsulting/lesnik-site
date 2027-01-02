@@ -758,6 +758,19 @@
   .res-panel h3{font-family:var(--serif); font-size:clamp(1.7rem,3.4vw,2.4rem); line-height:1.15; margin:14px 0 18px; max-width:640px; font-weight:400;}
   .res-panel p{max-width:560px; color:rgba(242,242,240,.82); font-weight:300; margin-bottom:30px;}
   @media (max-width:700px){ .res-panel{padding:40px 26px; margin-top:56px;} }
+
+  /* Background & Portfolio */
+  .bg-creds{display:grid; grid-template-columns:repeat(3,1fr); max-width:860px; margin:18px auto 0;}
+  .bg-creds > div{padding:0 18px; border-left:1px solid rgba(242,242,240,.16);}
+  .bg-creds > div:first-child{border-left:none;}
+  .bg-creds .num{font-family:var(--serif); font-size:30px; color:var(--offwhite); margin-bottom:6px;}
+  .bg-creds .lbl{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass-tint);}
+  .bg-rule{width:60px; height:1px; background:var(--brass); margin:40px auto 34px;}
+  @media (max-width:700px){
+    .bg-creds{grid-template-columns:1fr; gap:26px;}
+    .bg-creds > div{border-left:none;}
+    .bg-creds .num{font-size:28px;}
+  }
 </style>
 </head>
 <body>
@@ -787,7 +800,7 @@
             <li><a href="/private-residences/">Private Residences</a></li>
           </ul>
         </li>
-        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#portfolio">Background</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -811,26 +824,6 @@
   </div>
 </section>
 
-<section id="credentials">
-  <div class="wrap grid">
-    <div class="item">
-      <div class="num">25+</div>
-      <div class="lbl">Years in F&amp;B</div>
-    </div>
-    <div class="item">
-      <div class="num">Michelin</div>
-      <div class="lbl">Trained &amp; 2-Star Kitchens</div>
-    </div>
-    <div class="item">
-      <div class="num">RACA</div>
-      <div class="lbl">Royal Academy of Culinary Arts</div>
-    </div>
-    <div class="item">
-      <div class="num">London · Dubai</div>
-      <div class="lbl">Based &amp; Operating</div>
-    </div>
-  </div>
-</section>
 
 <section id="approach" class="on-dark">
   <div class="wrap cols">
@@ -1094,8 +1087,14 @@
 <section id="portfolio" class="on-dark">
   <div class="wrap">
     <div class="section-head" style="margin-bottom:20px; margin-left:auto; margin-right:auto;">
-      <div class="eyebrow">Portfolio</div>
+      <div class="eyebrow">Background &amp; Portfolio</div>
     </div>
+    <div class="bg-creds">
+      <div><div class="num">25+</div><div class="lbl">Years' experience</div></div>
+      <div><div class="num">Michelin</div><div class="lbl">Trained</div></div>
+      <div><div class="num">Academician</div><div class="lbl">Royal Academy of Culinary Arts</div></div>
+    </div>
+    <div class="bg-rule"></div>
     <div class="venue-strip">
       <span>The Pembroke Club</span>
       <span>Devonshire Club</span>
